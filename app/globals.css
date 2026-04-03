@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #21262d;
+  --border: #30363d;
+  --border2: #484f58;
+  --text: #e6edf3;
+  --text2: #8b949e;
+  --text3: #6e7681;
+  --blue: #58a6ff;
+  --green: #3fb950;
+  --orange: #f0883e;
+  --purple: #bc8cff;
+  --pink: #f778ba;
+  --yellow: #e3b341;
+  --red: #ff7b72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.025) 2px,
+    rgba(0, 0, 0, 0.025) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Grid background */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow orbs */
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(63, 185, 80, 0); }
+}
+
+.status-pulse {
+  animation: status-pulse 2s infinite;
+}
+
+@keyframes cyber-scan {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.cyber-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+  background-size: 200% 100%;
+  animation: cyber-scan 3s linear infinite;
+}
+
+/* Lang bar fill animation */
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+
+.lang-bar-fill {
+  animation: bar-fill 1s ease-out forwards;
+}
+
+/* Tool card hover */
+.tool-card {
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Repo card hover */
+.repo-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.repo-card:hover {
+  border-color: var(--border2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+.repo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 12px 12px 0 0;
+}
+.repo-card:hover::before {
+  opacity: 1;
+}
+
+/* Badge hover */
+.badge-item {
+  transition: transform 0.12s ease;
+}
+.badge-item:hover {
+  transform: translateY(-2px);
+}
+
+/* Connect tile */
+.connect-tile {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.connect-tile:hover {
+  transform: translateY(-3px);
+  opacity: 0.88;
+}
+
+/* Coffee button */
+.coffee-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.coffee-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(227, 179, 65, 0.35);
+}
+
+/* Edit button */
+.edit-btn {
+  transition: border-color 0.2s, color 0.2s;
+}
+.edit-btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* Page layout */
+.portfolio-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .portfolio-layout {
+    grid-template-columns: 1fr;
+  }
+}
